@@ -1,0 +1,8 @@
+package utb.fai.RESTAPIServer;
+
+public class InvalidUserRequestException extends RuntimeException {
+
+    public InvalidUserRequestException(String message) {
+        super(message);
+    }
+}
