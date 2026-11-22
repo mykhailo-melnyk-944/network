@@ -2,6 +2,8 @@ package utb.fai.RESTAPIServer;
 
 import java.util.regex.Pattern;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -38,6 +40,7 @@ public class MyUser {
         this.phoneNumber = phoneNumber;
     }
 
+    @JsonIgnore
     public boolean isUserDataValid() {
         return name != null && !name.isBlank()
                 && email != null && EMAIL_PATTERN.matcher(email).matches()
