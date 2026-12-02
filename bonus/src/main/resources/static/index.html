@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>IM Chat</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="styles.css">
+	<script type="module" src="app.js"></script>
+</head>
+<body>
+	<header class="topbar">
+		<button class="icon-button menu-button" id="menuButton" type="button" aria-label="Místnosti a uživatelé" aria-controls="sidebar" aria-expanded="false" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+		</button>
+		<div class="brand">
+			<span class="brand-mark" aria-hidden="true">IM</span>
+			<span class="brand-name">Instant Messenger</span>
+		</div>
+		<div class="connection" id="connection" data-state="idle" role="status" aria-live="polite">
+			<span class="connection-dot" aria-hidden="true"></span>
+			<span class="connection-text" id="connectionText">Nepřipojeno</span>
+		</div>
+		<div class="account" id="account" hidden>
+			<button class="account-name" id="renameButton" type="button" title="Změnit jméno">
+				<span class="avatar small" id="accountAvatar" aria-hidden="true"></span>
+				<span class="account-label" id="currentName"></span>
+			</button>
+			<button class="ghost-button" id="logoutButton" type="button">Odhlásit</button>
+		</div>
+	</header>
+
+	<main class="layout">
+		<section class="login" id="loginView" aria-labelledby="loginTitle">
+			<form class="card login-card" id="loginForm" novalidate>
+				<h1 id="loginTitle">Vstup do chatu</h1>
+				<p class="muted">Zvolte si jméno bez mezer. Ve stejném chatu jsou i uživatelé připojení přes PuTTY nebo telnet.</p>
+				<label class="field-label" for="nameInput">Jméno</label>
+				<input class="text-input" id="nameInput" name="name" autocomplete="nickname" spellcheck="false" maxlength="40" required>
+				<p class="form-error" id="loginError" role="alert"></p>
+				<button class="primary-button" id="loginButton" type="submit">Vstoupit</button>
+			</form>
+		</section>
+
+		<section class="chat" id="chatView" hidden>
+			<aside class="sidebar" id="sidebar" aria-label="Místnosti a uživatelé">
+				<section class="panel">
+					<div class="panel-header">
+						<h2>Moje místnosti</h2>
+						<button class="text-button" id="groupsButton" type="button" title="Vypsat moje místnosti příkazem #groups">#groups</button>
+					</div>
+					<ul class="room-list" id="roomList"></ul>
+					<p class="empty-hint" id="noRoomsHint" hidden>Nejste v žádné místnosti.</p>
+					<form class="inline-form" id="joinForm">
+						<input class="text-input" id="roomInput" placeholder="Název místnosti" aria-label="Název místnosti" maxlength="40" spellcheck="false">
+						<button class="secondary-button" type="submit">Vstoupit</button>
+					</form>
+				</section>
+
+				<section class="panel">
+					<div class="panel-header">
+						<h2>Online</h2>
+						<span class="badge" id="userCount">0</span>
+					</div>
+					<ul class="user-list" id="userList"></ul>
+					<p class="hint">Kliknutím na jméno pošlete soukromou zprávu.</p>
+				</section>
+
+				<details class="panel help">
+					<summary>Příkazy</summary>
+					<p class="hint">Příkazy lze psát i přímo do pole pro zprávu, stejně jako v PuTTY.</p>
+					<dl class="command-list">
+						<dt>#setMyName jméno</dt>
+						<dd>změní vaše jméno</dd>
+						<dt>#sendPrivate jméno zpráva</dt>
+						<dd>pošle soukromou zprávu</dd>
+						<dt>#join místnost</dt>
+						<dd>vstoupí do místnosti, případně ji vytvoří</dd>
+						<dt>#leave místnost</dt>
+						<dd>opustí místnost</dd>
+						<dt>#groups</dt>
+						<dd>vypíše vaše místnosti</dd>
+						<dt>#users</dt>
+						<dd>vypíše připojené uživatele</dd>
+					</dl>
+				</details>
+			</aside>
+			<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+			<section class="conversation" aria-label="Konverzace">
+				<ol class="messages" id="messages" role="log" aria-live="polite"></ol>
+				<form class="composer" id="composer">
+					<div class="composer-target">
+						<span id="targetLabel"></span>
+						<button class="chip-button" id="cancelPrivateButton" type="button" hidden>Zrušit</button>
+					</div>
+					<div class="composer-row">
+						<input class="text-input" id="messageInput" autocomplete="off" maxlength="1000" placeholder="Napište zprávu nebo příkaz…" aria-label="Zpráva">
+						<button class="primary-button" type="submit">Odeslat</button>
+					</div>
+				</form>
+			</section>
+		</section>
+	</main>
+
+	<dialog class="card dialog" id="renameDialog" aria-labelledby="renameTitle">
+		<form id="renameForm" novalidate>
+			<h2 id="renameTitle">Změnit jméno</h2>
+			<label class="field-label" for="renameInput">Nové jméno</label>
+			<input class="text-input" id="renameInput" autocomplete="nickname" spellcheck="false" maxlength="40">
+			<p class="form-error" id="renameError" role="alert"></p>
+			<div class="dialog-actions">
+				<button class="ghost-button" id="renameCancelButton" type="button">Zrušit</button>
+				<button class="primary-button" type="submit">Uložit</button>
+			</div>
+		</form>
+	</dialog>
+</body>
+</html>
